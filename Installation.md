@@ -6,7 +6,7 @@ To build from source, you need to have the following packages installed in your 
 1. [Rust](https://rust-lang.org)
 2. [Anaconda 3](https://www.anaconda.com/distribution/#download-section) (python >= 3.7)
 
-If your OS is not linux, then you need to install the `gcc` that anaconda uses to compile python libraries by running `conda install gxx_linux-64`. Otherwise, you may encounter _"lto1 fatal error"_ (incompatible `gcc` version).
+If your OS is linux, then you need to install the `gcc` that anaconda uses to compile python libraries by running `conda install gxx_linux-64`. Otherwise, you may encounter _"lto1 fatal error"_ (incompatible `gcc` version).
 
 Inside `/pydrepr` folder, enter the following commands
 ```python
