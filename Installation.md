@@ -6,39 +6,12 @@ pip install drepr
 
 ## Building from source
 
-To build from source, you need to have the following packages installed in your system.
-1. [Rust](https://rust-lang.org)
-2. [Anaconda 3](https://www.anaconda.com/distribution/#download-section) (python >= 3.7)
+To build from source, you need to have [Rust](https://rust-lang.org) installed in your system. D-REPR is being migrating from Rust-CPython to PyO3 in order to make the installation easier. For now, you can build it using [maturin](https://github.com/PyO3/maturin).
 
-If your OS is linux, then you need to install the `gcc` that anaconda uses to compile python libraries by running `conda install gxx_linux-64`. Otherwise, you may encounter _"lto1 fatal error"_ (incompatible `gcc` version).
+- First, install maturin: `pip install maturin`
+- If you want to build a release version, run: `maturin build -r`. It will create a wheel file in the `target/wheels` folder (same level of the repository), which you can install using `pip install <wheel_file>`.
+- If you want to build a development version (much faster), run: `maturin develop`. It will build and install drepr directly in the current activated virtual environment (maturin may complain if you don't active the virtual environment first).
 
-Inside `/pydrepr` folder, enter the following commands
-```bash
-python devel pylib-build -m release
-python devel pylib-release -m release
-```
+You can create a virtual environment using the following command: `python -m venv .venv && source .venv/bin/activate`.
 
-The first command builds the engine library based on your current OS. Then, the second command copies the pre-compiled library to the folder `/pydrepr/drepr`.
-
-Finally, install the library by running:
-```bash
-pip install .
-```
-
-## Setup development environment
-
-Following the above steps to build the engine library first. Optionally, you can build the engine in debug mode  to save time:
-
-```bash
-python devel pylib-build -m debug
-```
-
-To setup the python environment, run the below commands in the `pydrepr` folder:
-
-```bash
-python -m venv <virtual_env_dir>  # create virtual environment
-source <virtual_env_dir>/bin/activate  # activate the environment
-pip install -e .  # install the dependencies from setup.py, which including the package itself in the editable mode (any modification to the code in the repository has immediate effect)
-```
-
-```
+**Note:** If you want to use NetCDF and GDAL libraries with D-REPR, you must have them installed and have environment variables pointing to their headers correctly so that you can compile them (e.g., installing [`pip install fiona`](https://pypi.org/project/fiona) may require you to recompile, hence, requiring GDAL to preinstall and setup correctly). As we are working on options to install NetCDF and GDAL only when users require, you have to manually enable (for now) these libraries in [Cargo.toml](https://github.com/usc-isi-i2/d-repr/blob/master/Cargo.toml). To do that, change the line `default = ["extension-module"]` to `default = ["extension-module", "readers/netcdf"]`, then run build with maturin
