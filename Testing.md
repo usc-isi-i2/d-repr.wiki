@@ -1,5 +1,6 @@
-To test the engine, run the following command inside `/drepr/engine`
+To run the test:
 
-```
-PYTHONHOME=<anaconda_home> cargo test --color=always -- --nocapture
+```bash
+pytest python/tests
+cargo test --no-default-features --features pyo3/auto-initialize
 ```
